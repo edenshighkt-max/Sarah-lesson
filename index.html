@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GENAi Registration Number Generator</title>
+  <style>
+    :root{
+      --navy:#222765;
+      --orange:#f29766;
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --text:#0c1020;
+      --muted:#5e6678;
+      --line:rgba(12,16,32,.12);
+      --shadow:0 18px 45px rgba(12,16,32,.10);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background: radial-gradient(900px 400px at 15% 10%, rgba(242,151,102,.20), transparent 55%),
+                  radial-gradient(900px 400px at 90% 10%, rgba(34,39,101,.20), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:18px;
+    }
+    .wrap{
+      width:min(620px, 100%);
+      background:rgba(255,255,255,.85);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    header{
+      padding:22px 20px 16px;
+      background: linear-gradient(135deg, rgba(34,39,101,.95), rgba(34,39,101,.88));
+      color:#fff;
+    }
+    .pill{
+      display:inline-flex;gap:10px;align-items:center;
+      padding:10px 12px;border-radius:999px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.18);
+      font-weight:800;font-size:12px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:99px;background:var(--orange);
+      box-shadow: 0 0 0 4px rgba(242,151,102,.18);
+    }
+    h1{margin:12px 0 6px;font-size:22px;letter-spacing:-.3px}
+    p{margin:0;color:rgba(255,255,255,.82);line-height:1.5;font-size:13px}
+    main{padding:18px 20px 22px}
+    label{display:block;font-weight:900;font-size:13px;margin:14px 0 6px}
+    input{
+      width:100%;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:#fff;
+      outline:none;
+      font-size:14px;
+    }
+    input:focus{border-color: rgba(34,39,101,.35)}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:640px){ .row{grid-template-columns:1fr} }
+    .btn{
+      width:100%;
+      margin-top:14px;
+      padding:14px 14px;
+      border-radius:16px;
+      border:none;
+      background: linear-gradient(135deg, var(--navy), #151a52);
+      color:#fff;
+      font-weight:1000;
+      font-size:14px;
+      cursor:pointer;
+      transition:transform .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{
+      opacity:.65; cursor:not-allowed; transform:none;
+    }
+    .card{
+      margin-top:16px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:#fff;
+    }
+    .resultLabel{font-size:12px;color:var(--muted);font-weight:900}
+    .result{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      margin-top:6px;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px dashed rgba(34,39,101,.28);
+      background: rgba(34,39,101,.04);
+    }
+    .code{
+      font-weight:1000;
+      letter-spacing:.8px;
+      color:var(--navy);
+      font-size:16px;
+      word-break:break-word;
+    }
+    .copy{
+      flex:0 0 auto;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      background:#fff;
+      cursor:pointer;
+      font-weight:1000;
+    }
+    .msg{margin-top:10px;font-size:13px;color:var(--muted);line-height:1.5}
+    .successNew{color:#0b6a2a;font-weight:900}
+    .successOld{color:#7a4b00;font-weight:900}
+    .err{color:#a10f2b;font-weight:900}
+    footer{
+      padding:14px 20px 18px;
+      color:var(--muted);
+      font-size:12px;
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      border-top:1px solid rgba(12,16,32,.08);
+      background: rgba(255,255,255,.72);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="pill"><span class="dot"></span> GENAi Free Training • Registration</div>
+      <h1>Generate Your Unique Registration Number</h1>
+      <p>Enter your details and click <b>Generate</b>. Your number will be saved automatically.</p>
+    </header>
+
+    <main>
+      <div class="row">
+        <div>
+          <label for="fullName">Full Name</label>
+          <input id="fullName" placeholder="e.g. Genesis Ibrahim" />
+        </div>
+        <div>
+          <label for="phone">WhatsApp Number</label>
+          <input id="phone" placeholder="e.g. 08148047971" />
+        </div>
+      </div>
+
+      <button class="btn" id="generateBtn">Generate My Number</button>
+
+      <div class="card" id="resultCard" style="display:none;">
+        <div class="resultLabel">Your Registration Number</div>
+        <div class="result">
+          <div class="code" id="regCode">GENAi2601-000</div>
+          <button class="copy" id="copyBtn">Copy</button>
+        </div>
+        <div class="msg" id="statusMsg">✅ Saved successfully.</div>
+      </div>
+
+      <div class="msg err" id="errorMsg" style="display:none;"></div>
+    </main>
+
+    <footer>
+      <div>Powered by <b>Genesis Consult</b></div>
+      <div><b>Tip:</b> Keep your reg number safe ✅</div>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * ✅ IMPORTANT:
+     * Paste your Google Apps Script Web App URL below:
+     * Example: https://script.google.com/macros/s/XXXX/exec
+     */
+    const APPS_SCRIPT_URL ="https://script.google.com/macros/s/AKfycbw3G4TqRBaljnD-9cM3nRKZPRoPw62PAjjgO23U_eDxkgqOFp7kkTCxqavRnkP3qSk/exec";
+
+    const btn = document.getElementById("generateBtn");
+    const fullNameEl = document.getElementById("fullName");
+    const phoneEl = document.getElementById("phone");
+
+    const resultCard = document.getElementById("resultCard");
+    const regCode = document.getElementById("regCode");
+    const statusMsg = document.getElementById("statusMsg");
+    const errorMsg = document.getElementById("errorMsg");
+    const copyBtn = document.getElementById("copyBtn");
+
+    let lastReg = "";
+
+    function showError(msg){
+      errorMsg.style.display = "block";
+      errorMsg.textContent = "❌ " + msg;
+    }
+    function clearError(){
+      errorMsg.style.display = "none";
+      errorMsg.textContent = "";
+    }
+
+    function jsonp(url, callbackName){
+      return new Promise((resolve, reject)=>{
+        const script = document.createElement("script");
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          delete window[callbackName];
+        };
+
+        window[callbackName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Network error"));
+        };
+
+        script.src = url;
+        document.body.appendChild(script);
+      });
+    }
+
+    btn.addEventListener("click", async ()=>{
+      clearError();
+
+      const fullName = fullNameEl.value.trim();
+      const phone = phoneEl.value.trim();
+
+      if(fullName.length < 2) return showError("Please enter your full name.");
+      if(phone.length < 8) return showError("Please enter a valid WhatsApp number.");
+
+      if (!APPS_SCRIPT_URL) {
+  return showError("Admin has not connected the generator to the database yet.");
+}
+
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+
+      try{
+        const callbackName = "handleResponse_" + Date.now();
+        const url = `${APPS_SCRIPT_URL}?action=register&fullName=${encodeURIComponent(fullName)}&phone=${encodeURIComponent(phone)}&callback=${callbackName}`;
+        const data = await jsonp(url, callbackName);
+
+        if(!data.ok){
+          showError(data.error || "Something went wrong.");
+          btn.disabled = false;
+          btn.textContent = "Generate My Number";
+          return;
+        }
+
+        lastReg = data.regNumber;
+        regCode.textContent = lastReg;
+
+        // ✅ Updated message based on alreadyRegistered
+        if (data.alreadyRegistered) {
+          statusMsg.className = "msg successOld";
+          statusMsg.textContent = "✅ You are already registered. This is your existing number.";
+        } else {
+          statusMsg.className = "msg successNew";
+          statusMsg.textContent = "✅ Registered successfully. Saved to database.";
+        }
+
+        resultCard.style.display = "block";
+        btn.textContent = "Done ✅";
+
+      } catch (err) {
+        showError("Could not connect. Please try again.");
+        btn.disabled = false;
+        btn.textContent = "Generate My Number";
+      }
+    });
+
+    copyBtn.addEventListener("click", async ()=>{
+      if(!lastReg) return;
+      try{
+        await navigator.clipboard.writeText(lastReg);
+        copyBtn.textContent = "Copied ✅";
+        setTimeout(()=>copyBtn.textContent="Copy", 1400);
+      }catch(e){
+        copyBtn.textContent = "Copy failed";
+        setTimeout(()=>copyBtn.textContent="Copy", 1400);
+      }
+    });
+    
+    
+  </script>
+</body>
+</html>
